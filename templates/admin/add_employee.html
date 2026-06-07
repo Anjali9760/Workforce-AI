@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Employee</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+.container{
+width:500px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add Employee</h2>
+
+<form method="POST" action="/save_employee">
+
+<input
+type="text"
+name="employee_id"
+placeholder="Employee ID"
+required
+>
+
+<input
+type="text"
+name="name"
+placeholder="Employee Name"
+required
+>
+
+<input
+type="text"
+name="department"
+placeholder="Department"
+required
+>
+
+<input
+type="text"
+name="designation"
+placeholder="Designation"
+required
+>
+
+<input
+type="number"
+name="salary"
+placeholder="Salary"
+required
+>
+
+<button type="submit">
+Save Employee
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

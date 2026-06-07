@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Attendance - WorkForceAI</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+input, select{
+
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+
+    margin-top:15px;
+    padding:10px 20px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.edit-btn{
+    background:green;
+    margin-right:5px;
+}
+
+.delete-btn{
+    background:red;
+}
+
+table{
+
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+table th, table td{
+
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Attendance Management</h1>
+
+<form id="attendanceForm">
+
+    <input
+    type="text"
+    id="employee_id"
+    placeholder="Employee ID"
+    required>
+
+    <input
+    type="date"
+    id="attendance_date"
+    required>
+
+    <input
+    type="time"
+    id="check_in"
+    required>
+
+    <input
+    type="time"
+    id="check_out"
+    required>
+
+    <input
+    type="number"
+    id="overtime_hours"
+    placeholder="Overtime Hours"
+    required>
+
+    <select id="status">
+
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+        <option value="Late">Late</option>
+
+    </select>
+
+    <button type="submit">
+        Mark Attendance
+    </button>
+
+</form>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Employee ID</th>
+<th>Date</th>
+<th>Check In</th>
+<th>Check Out</th>
+<th>Overtime</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="attendanceTable"></tbody>
+
+</table>
+
+<script>
+
+const attendanceForm =
+document.getElementById('attendanceForm');
+
+attendanceForm.addEventListener(
+'submit',
+
+async function(e){
+
+e.preventDefault();
+
+const attendanceData = {
+
+employee_id:
+document.getElementById(
+'employee_id'
+).value,
+
+attendance_date:
+document.getElementById(
+'attendance_date'
+).value,
+
+check_in:
+document.getElementById(
+'check_in'
+).value,
+
+check_out:
+document.getElementById(
+'check_out'
+).value,
+
+overtime_hours:
+document.getElementById(
+'overtime_hours'
+).value,
+
+status:
+document.getElementById(
+'status'
+).value
+};
+
+const response = await fetch(
+'/add_attendance',
+{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body: JSON.stringify(attendanceData)
+
+}
+);
+
+const result = await response.json();
+
+if(result.message){
+
+    alert(result.message);
+
+}else{
+
+    alert(result.error);
+
+}
+
+attendanceForm.reset();
+
+loadAttendance();
+
+});
+
+async function loadAttendance(){
+
+const response = await fetch(
+'/get_attendance'
+);
+
+const data = await response.json();
+
+let tableData = '';
+
+data.forEach(att => {
+
+tableData += `
+
+<tr>
+
+<td>${att.id}</td>
+<td>${att.employee_id}</td>
+<td>${att.attendance_date}</td>
+<td>${att.check_in}</td>
+<td>${att.check_out}</td>
+<td>${att.overtime_hours}</td>
+<td>${att.status}</td>
+
+<td>
+
+<button
+class="edit-btn"
+onclick="editAttendance(${att.id})"
+>
+Edit
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteAttendance(${att.id})"
+>
+Delete
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById(
+'attendanceTable'
+).innerHTML = tableData;
+
+}
+
+async function deleteAttendance(id){
+
+if(confirm("Delete Attendance?")){
+
+await fetch(
+`/delete_attendance/${id}`
+);
+
+alert("Attendance Deleted");
+
+loadAttendance();
+
+}
+
+}
+
+async function editAttendance(id){
+
+const overtime_hours =
+prompt("Enter New Overtime Hours");
+
+const status =
+prompt("Enter Status");
+
+await fetch(
+
+`/update_attendance/${id}`,
+
+{
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body: JSON.stringify({
+overtime_hours,
+status
+})
+
+}
+
+);
+
+alert("Attendance Updated");
+
+loadAttendance();
+
+}
+
+loadAttendance();
+
+</script>
+
+</body>
+
+</html>

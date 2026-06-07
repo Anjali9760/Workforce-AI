@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Analytics</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2ff;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 32px 24px 40px;
+        }
+
+        .page-title {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: #475569;
+            margin-bottom: 28px;
+            max-width: 760px;
+            line-height: 1.7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .stat-card h2 {
+            margin: 0 0 16px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #475569;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 34px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .chart-frame {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 24px 55px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .chart-frame h2 {
+            margin: 0 0 22px;
+            font-size: 24px;
+            color: #111827;
+        }
+
+        .chart-box {
+            position: relative;
+            height: 340px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+
+        .note {
+            margin-top: 22px;
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 960px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 20px 16px 28px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .chart-box {
+                height: 420px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-title">Attendance Analytics Dashboard</div>
+        <div class="page-subtitle">Monitor workforce performance through attendance trends, overtime analysis, and employee productivity insights.</div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h2>Total Employees</h2>
+                <p id="totalEmployees">0</p>
+            </div>
+            <div class="stat-card">
+                <h2>Present Today</h2>
+                <p id="presentEmployees">0</p>
+            </div>
+            <div class="stat-card">
+                <h2>Total Overtime Hours</h2>
+                <p id="totalOvertime">0</p>
+            </div>
+        </div>
+
+        <div class="chart-frame">
+            <h2>Attendance & Workforce Analytics</h2>
+            <p style="color: #475569; margin: 0 0 24px; font-size: 14px; line-height: 1.6;">Analytics dashboard helps HR monitor attendance trends, overtime patterns and workforce productivity.</p>
+            
+            <h3 style="margin: 24px 0 16px; font-size: 16px; color: #111827;">Monthly Overtime Hours</h3>
+            <div class="chart-box">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+            
+            <h3 style="margin: 24px 0 16px; font-size: 16px; color: #111827;">Monthly Present Employees</h3>
+            <div class="chart-box">
+                <canvas id="presentChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadAnalytics(){
+            const res = await fetch('/attendance_analytics_data');
+            const data = await res.json();
+
+            document.getElementById('totalEmployees').innerText = data.totalEmployees;
+            document.getElementById('presentEmployees').innerText = data.presentEmployees;
+            document.getElementById('totalOvertime').innerText = data.totalOvertime;
+
+            new Chart(
+                document.getElementById('attendanceChart'),
+                {
+                    type: 'bar',
+                    data: {
+                        labels: data.monthLabels,
+                        datasets: [{
+                            label: 'Monthly Overtime',
+                            data: data.monthlyOvertime,
+                            backgroundColor: [
+                                '#2563eb',
+                                '#3b82f6',
+                                '#60a5fa',
+                                '#93c5fd'
+                            ],
+                            borderRadius: 12
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true
+                            }
+                        }
+                    }
+                }
+            );
+
+            new Chart(
+                document.getElementById('presentChart'),
+                {
+                    type: 'line',
+                    data: {
+                        labels: data.monthLabels,
+                        datasets: [{
+                            label: 'Monthly Present Employees',
+                            data: data.monthlyPresent,
+                            borderColor: '#16a34a',
+                            backgroundColor: 'rgba(22, 163, 74, 0.15)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                }
+            );
+        }
+
+        loadAnalytics();
+    </script>
+</body>
+</html>

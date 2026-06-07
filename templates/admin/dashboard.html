@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>WorkForceAI Dashboard</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .sidebar{
+            width:250px;
+            height:100vh;
+            background:#1e293b;
+            position:fixed;
+            left:0;
+            top:0;
+            padding-top:20px;
+        }
+
+        .sidebar h2{
+            color:white;
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .sidebar ul{
+            list-style:none;
+        }
+
+        .sidebar ul li{
+            padding:15px 25px;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar ul li:hover{
+            background:#334155;
+        }
+
+        .sidebar ul li a{
+            color:white;
+            text-decoration:none;
+            display:block;
+            font-size:16px;
+        }
+
+        .main-content{
+            margin-left:250px;
+            padding:30px;
+        }
+
+        .top-bar{
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom:30px;
+        }
+
+        .top-bar h1{
+            color:#1e293b;
+        }
+
+        .welcome{
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 22px 26px;
+            border-radius: 14px;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            box-shadow: 0 14px 35px rgba(37, 99, 235, 0.18);
+        }
+
+        .logout-btn{
+            background:#ef4444;
+            color:white;
+            padding:10px 20px;
+            border-radius:8px;
+            text-decoration:none;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#1e293b;
+        }
+
+        .card p{
+            font-size:28px;
+            color:#2563eb;
+            font-weight:bold;
+        }
+
+        .welcome-box{
+            background:linear-gradient(
+                to right,
+                #2563eb,
+                #1d4ed8
+            );
+
+            color:white;
+            padding:30px;
+            border-radius:15px;
+            margin-bottom:30px;
+        }
+
+        .welcome-box h2{
+            margin-bottom:10px;
+        }
+
+        .feature-section{
+            margin-top:40px;
+        }
+
+        .feature-section h2{
+            margin-bottom:20px;
+            color:#1e293b;
+        }
+
+        .feature-grid{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:20px;
+
+}
+
+.feature-card{
+
+width:300px;
+
+}
+
+        .feature-card{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3{
+            margin-bottom:10px;
+            color:#2563eb;
+        }
+
+        .feature-card p{
+            color:#555;
+            line-height:1.6;
+        }
+
+        /* Dashboard card accent and hover */
+        .dashboard-card{
+            border-left:5px solid #2563eb;
+            transition:.3s;
+        }
+
+        .dashboard-card:hover{
+            transform:translateY(-5px);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>🤖 WorkForceAI</h2>
+
+        
+
+<ul>
+
+<li><a href="/dashboard">🏠 Dashboard</a></li>
+
+<li><a href="/add_employee">➕ Add Employee</a></li>
+
+<li><a href="/employees">👨‍💼 View Employees</a></li>
+
+<li><a href="/attendance">📅 Attendance</a></li>
+
+<li><a href="/face_attendance">📷 Face Attendance</a></li>
+
+<li><a href="/payroll">💰 Payroll</a></li>
+
+<li><a href="/attendance_analytics">📊 Analytics</a></li>
+
+<li><a href="/chatbot">🤖 AI Chatbot</a></li>
+
+<li><a href="/logout">🚪 Logout</a></li>
+
+</ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <div class="welcome">
+            AI Workforce Analytics Dashboard
+        </div>
+
+        <!-- TOP BAR -->
+
+        <div class="top-bar">
+
+            <h1>Admin Dashboard</h1>
+
+            <a href="/face_attendance" class="logout-btn" style="background:#2563eb;margin-right:10px;">
+                Face Attendance
+            </a>
+
+            <a
+            href="/logout"
+            class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+        <!-- WELCOME SECTION -->
+
+        <div class="welcome-box">
+
+            <h2>
+                Welcome to WorkForceAI 🚀
+            </h2>
+
+            <p>
+                AI Powered Payroll &
+                Employee Management System
+            </p>
+
+        </div>
+
+        <!-- COMPANY / SYSTEM INFORMATION -->
+
+        <div class="card" style="margin-top:20px;">
+
+            <h3>System Information</h3>
+
+            <p>WorkForceAI</p>
+            <p>AI Payroll System</p>
+            <p>Employee Management</p>
+            <p>Attendance Automation</p>
+
+        </div>
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="cards">
+
+            <div class="card dashboard-card">
+
+                <h3>Total Employees</h3>
+
+                <p>{{total_employees}}</p>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+                <h3>Today's Attendance</h3>
+
+                <p>{{today_attendance}}</p>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+                <h3>Total Attendance</h3>
+
+                <p>{{total_attendance}}</p>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+                <h3>Pending Leaves</h3>
+
+                <p>{{pending_leaves}}</p>
+
+            </div>
+
+            <div class="card dashboard-card">
+
+                <h3>Monthly Payroll</h3>
+
+                <p>₹5L</p>
+
+            </div>
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="feature-section">
+
+            <h2>
+                Smart Features
+            </h2>
+<div class="feature-grid">
+
+<a href="/chatbot" style="text-decoration:none;">
+
+<div class="feature-card">
+
+<h3>🤖 AI Chatbot</h3>
+
+<p>
+Ask salary, attendance,
+payroll and employee related
+queries instantly.
+</p>
+
+</div>
+
+</a>
+
+
+<a href="/attendance" style="text-decoration:none;">
+
+<div class="feature-card">
+
+    <h3>
+ <a href="/face_attendance">
+
+📷 Face Attendance
+
+</a>
+       
+    </h3>
+
+    <p>
+        Automatic face detection
+        attendance system using OpenCV.
+    </p>
+
+    <br>
+
+    <a href="/face_attendance">
+
+        <button style="
+        padding:10px 20px;
+        background:#2563eb;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        ">
+
+        Start Face Attendance
+
+        </button>
+
+    </a>
+
+    <br><br>
+
+    <a href="/face_attendance_check-In" style="text-decoration:none;">
+        <button style="
+        padding:10px 20px;
+        background:#16a34a;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        ">
+
+        Face Check-In Page
+
+        </button>
+    </a>
+
+    <a href="/start_face_checkout">
+
+        <button style="
+        margin-left:10px;
+        padding:10px 20px;
+        background:#059669;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        ">
+
+        Start Face Checkout
+
+        </button>
+
+    </a>
+
+</div>
+
+</a>
+
+
+<a href="/attendance_analytics" style="text-decoration:none;">
+
+<div class="feature-card">
+
+<h3>📈 Analytics Dashboard</h3>
+
+<p>
+Visual employee attendance
+and overtime analytics.
+</p>
+
+</div>
+
+</a>
+
+
+<a href="/payroll" style="text-decoration:none;">
+
+<div class="feature-card">
+
+<h3>💰 Smart Payroll</h3>
+
+<p>
+Automatic salary and overtime
+calculation system.
+</p>
+
+</div>
+
+</a>
+
+</div>
+           
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer style="text-align:center;padding:20px;color:#666;margin-top:30px;">
+        WorkForceAI © 2026
+    </footer>
+
+ </body>
+
+ </html>

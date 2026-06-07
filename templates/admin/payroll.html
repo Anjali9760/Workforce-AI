@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payroll - WorkForceAI</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+form{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#007bff;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+a.download-link{
+    display:inline-block;
+    padding:8px 14px;
+    background:#1d4ed8;
+    color:white;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+a.download-link:hover{
+    background:#2563eb;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Payroll Management</h1>
+
+<form id="payrollForm">
+
+    <input type="text"
+    id="employee_id"
+    placeholder="Employee ID"
+    required>
+
+    <input type="text"
+    id="payroll_month"
+    placeholder="Month"
+    required>
+
+    <input type="number"
+    id="basic_salary"
+    placeholder="Basic Salary"
+    readonly
+    required>
+
+    <input type="number"
+    id="bonus"
+    placeholder="Bonus"
+    required>
+
+    <input type="number"
+    id="deductions"
+    placeholder="Deductions"
+    required>
+
+    <input type="number"
+    id="overtime_pay"
+    placeholder="Overtime Pay"
+    required>
+
+    <button type="submit">
+        Generate Payroll
+    </button>
+
+</form>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Employee ID</th>
+<th>Month</th>
+<th>Basic Salary</th>
+<th>Bonus</th>
+<th>Deductions</th>
+<th>Overtime</th>
+<th>Net Salary</th>
+<th>Payslip</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="payrollTable"></tbody>
+
+</table>
+
+<script>
+
+const payrollForm =
+document.getElementById('payrollForm'); 
+
+// Auto-fill basic salary from employee ID is entered
+document
+.getElementById('employee_id')
+.addEventListener(
+'blur',
+
+async function(){
+
+const empId=this.value;
+
+if(!empId) return;
+
+const response =
+await fetch(
+`/get_employee_salary/${empId}`
+);
+
+const data =
+await response.json();
+
+document
+.getElementById(
+'basic_salary'
+).value =
+data.basic_salary || "";
+
+});
+//sumit payroll
+payrollForm.addEventListener(
+'submit',
+async function(e){
+
+e.preventDefault();
+
+const payrollData = {
+
+employee_id:
+document.getElementById(
+'employee_id'
+).value,
+
+payroll_month:
+document.getElementById(
+'payroll_month'
+).value,
+
+basic_salary:
+document.getElementById(
+'basic_salary'
+).value,
+
+bonus:
+document.getElementById(
+'bonus'
+).value,
+
+deductions:
+document.getElementById(
+'deductions'
+).value,
+
+overtime_pay:
+document.getElementById(
+'overtime_pay'
+).value
+};
+
+await fetch(
+'/add_payroll',
+{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body: JSON.stringify(payrollData)
+}
+);
+
+alert("Payroll Generated");
+
+payrollForm.reset();
+
+loadPayroll();
+
+});
+
+async function loadPayroll(){
+
+const response = await fetch(
+'/get_payroll'
+);
+
+const data = await response.json();
+
+let tableData = '';
+
+data.forEach(pay => {
+
+tableData += `
+
+<tr>
+
+<td>${pay.employee_id}</td>
+<td>${pay.payroll_month}</td>
+<td>${pay.basic_salary}</td>
+<td>${pay.bonus}</td>
+<td>${pay.deductions}</td>
+<td>${pay.overtime_pay}</td>
+<td>${pay.net_salary}</td>
+<td>
+
+<a class="download-link" href="/download_payslip/${pay.id}">
+
+Download Payslip
+
+</a>
+
+</td>
+<td>
+
+<button onclick="
+editPayroll(${pay.id})
+">
+Edit
+</button>
+
+<button onclick="
+deletePayroll(${pay.id})
+">
+Delete
+</button>
+
+</td>
+
+</tr>
+`;
+});
+
+document.getElementById(
+'payrollTable'
+).innerHTML = tableData;
+}
+
+loadPayroll();
+
+async function deletePayroll(id){
+
+    if(confirm("Delete Payroll?")){
+
+        await fetch(
+            `/delete_payroll/${id}`,
+            {
+                method:'DELETE'
+            }
+        );
+
+        alert("Payroll Deleted");
+
+        loadPayroll();
+    }
+}
+
+async function editPayroll(id){
+
+    const basic_salary =
+    prompt("Enter Basic Salary");
+
+    const bonus =
+    prompt("Enter Bonus");
+
+    const deductions =
+    prompt("Enter Deductions");
+
+    const overtime_pay =
+    prompt("Enter Overtime Pay");
+
+    await fetch(
+        `/update_payroll/${id}`,
+        {
+            method:'PUT',
+            headers:{
+                'Content-Type':'application/json'
+            },
+            body: JSON.stringify({
+                basic_salary,
+                bonus,
+                deductions,
+                overtime_pay
+            })
+        }
+    );
+
+    alert("Payroll Updated");
+
+    loadPayroll();
+}
+
+</script>
+
+</body>
+</html>

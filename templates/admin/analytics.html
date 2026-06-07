@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Analytics</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+.card{
+
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.warning{
+    color:red;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>AI Payroll Analytics</h1>
+
+<div id="analyticsData"></div>
+
+<script>
+
+async function loadAnalytics(){
+
+const response = await fetch(
+'/ai_analytics'
+);
+
+const data = await response.json();
+
+let output = '';
+
+data.forEach(item => {
+
+output += `
+
+<div class="card">
+
+<h3>Employee ID:
+${item.employee_id}</h3>
+
+<p>
+Overtime Hours:
+${item.overtime_hours}
+</p>
+
+<p class="warning">
+${item.message}
+</p>
+
+</div>
+`;
+});
+
+document.getElementById(
+'analyticsData'
+).innerHTML = output;
+}
+
+loadAnalytics();
+
+</script>
+
+</body>
+</html>

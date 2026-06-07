@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Checkout</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f8fafc;
+        }
+
+        .panel {
+            width: min(560px, calc(100% - 36px));
+            background: rgba(15, 23, 42, 0.96);
+            border-radius: 24px;
+            padding: 38px 34px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+            text-align: center;
+        }
+
+        .panel h1 {
+            margin: 0 0 14px;
+            font-size: 32px;
+            color: #e2e8f0;
+        }
+
+        .panel p {
+            margin: 0 0 28px;
+            color: #cbd5e1;
+            line-height: 1.75;
+            font-size: 15px;
+        }
+
+        .panel form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .panel input {
+            width: 100%;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .panel input:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.16);
+        }
+
+        .panel button {
+            padding: 16px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #14b8a6, #0f766e);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .panel button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px rgba(22, 163, 74, 0.25);
+        }
+
+        .panel .back-link {
+            margin-top: 22px;
+            display: inline-block;
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .panel .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h1>Face Checkout</h1>
+        <p>Scan out with face checkout quickly. Just enter your employee ID to begin the checkout process.</p>
+        <form action="/start_face_checkout" method="post">
+            <input type="text" id="employee_id" name="employee_id" placeholder="Employee ID" required>
+            <button type="submit">Start Face Checkout</button>
+        </form>
+        <a href="/dashboard" class="back-link">Back to Dashboard</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+ab templeted not find show ho raha hai<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Face Attendance</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: hsl(215, 53%, 45%);
+
+        }
+
+
+
+        .card {
+
+            width: min(560px, calc(100% - 40px));
+
+            background: rgba(255, 255, 255, 0.98);
+
+            border-radius: 24px;
+
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+
+            padding: 36px 32px;
+
+            text-align: center;
+
+        }
+
+
+
+        .card h1 {
+
+            margin: 0 0 14px;
+
+            font-size: 30px;
+
+            color: #323f83;
+
+        }
+
+
+
+        .card p {
+
+            margin: 0 0 28px;
+
+            color: #4774b3;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+        }
+
+
+
+        .field-group {
+
+            display: grid;
+
+            gap: 18px;
+
+            margin-bottom: 26px;
+
+        }
+
+
+
+        .field-group input {
+
+            width: 100%;
+
+            padding: 16px 18px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 14px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        }
+
+
+
+        .field-group input:focus {
+
+            border-color: #2563eb;
+
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+
+        }
+
+
+
+        .button {
+
+            width: 100%;
+
+            padding: 16px 20px;
+
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
+            border: none;
+
+            border-radius: 14px;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        }
+
+
+
+        .button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 18px 30px hsla(221, 31%, 64%, 0.2);
+
+        }
+
+
+
+        .secondary {
+
+            margin-top: 18px;
+
+            display: inline-block;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <h1>Face Attendance</h1>
+
+        <p>Enter your employee ID and start the face attendance process. The camera will open for quick check-in using facial recognition.</p>
+
+        <form action="/face_attendance_check-In" method="POST">
+    <div class="field-group">
+
+        <input
+        type="text"
+        name="employee_id"
+        placeholder="Employee ID"
+        required>
+
+        <button
+        type="submit"
+        class="button">
+
+        Start Face Attendance
+
+        </button>
+
+    </div>
+</form>
+
+        <a href="/dashboard" class="secondary">Back to Dashboard</a>
+
+    </div>
+
+</body>
+
+</html> 

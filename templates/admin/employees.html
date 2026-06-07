@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Employees - WorkForceAI</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+h1{
+    color:#333;
+}
+
+.top-bar{
+    margin-bottom:20px;
+}
+
+.add-btn{
+    text-decoration:none;
+    background:#2563eb;
+    color:white;
+    padding:10px 20px;
+    border-radius:8px;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+table th, table td{
+    border:1px solid #ccc;
+    padding:12px;
+    text-align:center;
+}
+
+.edit-btn{
+    background:#2563eb;
+    color:white;
+    padding:8px 15px;
+    border-radius:5px;
+    text-decoration:none;
+    margin-right:5px;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+    padding:8px 15px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Employee Management</h1>
+
+<div class="top-bar">
+
+    <a class="add-btn" href="/add_employee">
+        Add Employee
+    </a>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Employee ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Designation</th>
+<th>Salary</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for emp in employees %}
+
+<tr>
+
+<td>{{ emp.employee_id }}</td>
+
+<td>{{ emp.name }}</td>
+
+<td>{{ emp.department }}</td>
+
+<td>{{ emp.designation }}</td>
+
+<td>₹{{ emp.basic_salary }}</td>
+
+<td>
+
+<a
+class="edit-btn"
+href="/edit_employee/{{ emp.id }}"
+>
+Edit
+</a>
+
+<a
+class="delete-btn"
+href="/delete_employee/{{ emp.id }}"
+onclick="return confirm('Delete Employee?')"
+>
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</body>
+
+</html>

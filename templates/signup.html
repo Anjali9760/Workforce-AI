@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account - WorkForceAI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #2c3e50;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #bdc3c7;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        /* Role Selection Group */
+        .role-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .role-option {
+            position: relative;
+        }
+
+        .role-option input[type="radio"] {
+            display: none;
+        }
+
+        .role-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: capitalize;
+            font-weight: 600;
+            color: #7f8c8d;
+            background: white;
+        }
+
+        .role-option input[type="radio"]:checked + .role-label {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Conditional Employee ID */
+        .employee-id-group {
+            display: none;
+        }
+
+        .employee-id-group.show {
+            display: block;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 25px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Link to Login */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        /* Form Title */
+        .form-title {
+            color: #2c3e50;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Helper Text */
+        .help-text {
+            font-size: 12px;
+            color: #95a5a6;
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .form-title {
+                font-size: 18px;
+            }
+
+            .role-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🤖</div>
+            <h1>WorkForceAI</h1>
+            <p>Create your account to get started</p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <h2 class="form-title">Create Account</h2>
+
+            <form method="POST" action="/signup" id="signupForm">
+                <!-- Username -->
+                <div class="form-group">
+                    <label for="username">👤 Username</label>
+                    <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">🔐 Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter a strong password" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">📧 Email</label>
+                    <input type="email" id="email" name="email" placeholder="your.email@company.com" required>
+                </div>
+
+                <!-- Role Selection -->
+                <div class="form-group">
+                    <label>👔 Account Type</label>
+                    <div class="role-group">
+                        <div class="role-option">
+                            <input type="radio" id="employee" name="role" value="employee" checked>
+                            <label for="employee" class="role-label">Employee</label>
+                        </div>
+                        <div class="role-option">
+                            <input type="radio" id="admin" name="role" value="admin">
+                            <label for="admin" class="role-label">Admin</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee ID (shown only for employees) -->
+                <div class="form-group employee-id-group show">
+                    <label for="employee_id">👨‍💼 Employee ID</label>
+                    <input type="text" id="employee_id" name="employee_id" placeholder="e.g., EMP001">
+                    <div class="help-text">Enter your employee ID if you're registering as an employee</div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Create Account</button>
+
+                <!-- Login Link -->
+                <div class="login-link">
+                    Already have an account? <a href="/">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Show/hide employee ID field based on role selection
+        const employeeRadio = document.getElementById('employee');
+        const adminRadio = document.getElementById('admin');
+        const employeeIdGroup = document.querySelector('.employee-id-group');
+        const employeeIdInput = document.getElementById('employee_id');
+
+        function toggleEmployeeId() {
+            if (employeeRadio.checked) {
+                employeeIdGroup.classList.add('show');
+                employeeIdInput.required = true;
+            } else {
+                employeeIdGroup.classList.remove('show');
+                employeeIdInput.required = false;
+            }
+        }
+
+        employeeRadio.addEventListener('change', toggleEmployeeId);
+        adminRadio.addEventListener('change', toggleEmployeeId);
+
+        // Form validation
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const employeeId = document.getElementById('employee_id').value.trim();
+
+            if (role === 'employee' && !employeeId) {
+                e.preventDefault();
+                alert('Please enter your Employee ID');
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

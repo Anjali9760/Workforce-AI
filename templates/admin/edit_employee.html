@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Employee</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:40px;
+}
+
+.container{
+    width:500px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Employee</h2>
+
+<form
+method="POST"
+action="/update_employee/{{ employee.id }}"
+>
+
+<label>Employee ID</label>
+
+<input
+type="text"
+name="employee_id"
+value="{{ employee.employee_id }}"
+readonly
+>
+
+<label>Employee Name</label>
+
+<input
+type="text"
+name="name"
+placeholder="Enter Employee Name"
+value="{{ employee.name }}"
+required
+>
+
+<label>Department</label>
+
+<input
+type="text"
+name="department"
+placeholder="Enter Department"
+value="{{ employee.department }}"
+required
+>
+
+<label>Designation</label>
+
+<input
+type="text"
+name="designation"
+placeholder="Enter Designation"
+value="{{ employee.designation }}"
+required
+>
+
+<label>Salary</label>
+
+<input
+type="number"
+name="salary"
+placeholder="Enter Salary"
+value="{{ employee.basic_salary }}"
+required
+>
+
+<button type="submit">
+Update Employee
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

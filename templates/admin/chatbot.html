@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>WorkForceAI Chatbot</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:30px;
+}
+
+.chat-container{
+width:500px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+#chat-box{
+height:400px;
+overflow-y:auto;
+border:1px solid #ddd;
+padding:10px;
+margin-bottom:10px;
+}
+
+.user{
+text-align:right;
+color:blue;
+margin:10px;
+}
+
+.bot{
+text-align:left;
+color:green;
+margin:10px;
+}
+
+input{
+width:80%;
+padding:10px;
+}
+
+button{
+padding:10px 20px;
+background:#2563eb;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<h2>WorkForceAI HR Chatbot</h2>
+
+<div id="chat-box"></div>
+
+<input
+type="text"
+id="message"
+placeholder="Ask something..."
+>
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+</div>
+
+<script>
+
+async function sendMessage(){
+
+const message =
+document.getElementById(
+'message'
+).value;
+
+if(message.trim()===""){
+return;
+}
+
+const chatBox =
+document.getElementById(
+'chat-box'
+);
+
+chatBox.innerHTML +=
+`<div class="user">
+${message}
+</div>`;
+
+const response =
+await fetch(
+'/chatbot_message',
+{
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+message:message
+})
+}
+);
+
+const data =
+await response.json();
+
+chatBox.innerHTML +=
+`<div class="bot">
+${data.reply}
+</div>`;
+
+document.getElementById(
+'message'
+).value = "";
+
+chatBox.scrollTop =
+chatBox.scrollHeight;
+
+}
+
+</script>
+
+</body>
+
+</html>
